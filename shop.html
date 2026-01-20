@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desi Chaat House | Authentic Taste</title>
+    <style>
+        /* --- CSS STYLING --- */
+        
+        :root {
+            --primary: #d35400; /* Pumpkin Orange */
+            --secondary: #27ae60; /* Chutney Green */
+            --bg-overlay: rgba(0, 0, 0, 0.75); /* Dark overlay for readability */
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Authentic Street Food Background */
+            background: url('https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?q=80&w=2000') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(0,0,0,0.8);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #f1c40f; /* Yellow */
+            text-transform: uppercase;
+        }
+
+        .cart-indicator {
+            background: var(--primary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- PAGE SYSTEM (SPA) --- */
+        .page {
+            display: none; /* Hidden by default */
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: slideIn 0.4s ease;
+        }
+
+        .active {
+            display: block; /* Show active page */
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MENU GRID --- */
+        .hero-text {
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            color: var(--text-dark);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        .card-body {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .item-name { font-size: 1.4rem; margin: 0; font-weight: bold; }
+        .item-price { font-size: 1.2rem; color: var(--primary); font-weight: bold; margin: 10px 0; }
+
+        .btn-buy {
+            background-color: var(--dark);
+            background: linear-gradient(to right, #d35400, #e67e22);
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-buy:hover { background: #cf4500; }
+
+        /* --- INVOICE SECTION --- */
+        .invoice-paper {
+            background: white;
+            color: black;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            border-top: 10px solid var(--secondary);
+            position: relative;
+        }
+
+        .invoice-title {
+            text-align: center;
+            border-bottom: 2px dashed #aaa;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .total-section {
+            border-top: 2px solid black;
+            margin-top: 20px;
+            padding-top: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-back { background: #7f8c8d; flex: 1; border:none; color:white; padding:15px; cursor:pointer;}
+        .btn-print { background: var(--secondary); flex: 1; border:none; color:white; padding:15px; cursor:pointer;}
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">🥘 Desi Chaat House</div>
+        <div class="cart-indicator" onclick="showInvoicePage()">
+            🛒 Items: <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <div id="page-menu" class="page active">
+        <div class="hero-text">
+            <h1>Authentic Street Taste</h1>
+            <p>Select your favorite snack to order</p>
+        </div>
+
+        <div class="menu-grid">
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=800" alt="Pani Puri">
+                <div class="card-body">
+                    <h3 class="item-name">Pani Puri</h3>
+                    <div class="item-price">₹20 / plate</div>
+                    <button class="btn-buy" onclick="addToCart('Pani Puri', 20)">Order Now ➔</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://thumbs.dreamstime.com/b/masala-puri-indian-snack-chat-item-served-plate-topped-sev-peas-onions-wheat-crisps-32693998.jpg" alt="Masala Puri">
+                <div class="card-body">
+                    <h3 class="item-name">Masala Puri</h3>
+                    <div class="item-price">₹30 / plate</div>
+                    <button class="btn-buy" onclick="addToCart('Masala Puri', 30)">Order Now ➔</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://t3.ftcdn.net/jpg/04/41/20/19/360_F_441201986_5n1e1H1C1b1C1b1C1b1C1b1C1b1C1b1C.jpg" alt="Mushroom">
+                <div class="card-body">
+                    <h3 class="item-name">Mushroom Chaat</h3>
+                    <div class="item-price">₹40 / plate</div>
+                    <button class="btn-buy" onclick="addToCart('Mushroom Chaat', 40)">Order Now ➔</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?q=80&w=800" alt="Samosa">
+                <div class="card-body">
+                    <h3 class="item-name">Samosa (1 pc)</h3>
+                    <div class="item-price">₹10 / piece</div>
+                    <button class="btn-buy" onclick="addToCart('Samosa', 10)">Order Now ➔</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="page-invoice" class="page">
+        <div class="invoice-paper">
+            <div class="invoice-title">
+                <h2>INVOICE</h2>
+                <p>Desi Chaat House</p>
+                <small id="date-display">Date: </small>
+            </div>
+
+            <div id="invoice-list">
+                <p>Cart is empty</p>
+            </div>
+
+            <div class="total-section">
+                <span>Total to Pay:</span>
+                <span id="grand-total">₹0</span>
+            </div>
+
+            <div class="actions">
+                <button class="btn-back" onclick="showMenuPage()">⬅ Add More Items</button>
+                <button class="btn-print" onclick="window.print()">🖨️ Print Bill</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGIC ---
+        let cart = [];
+
+        function addToCart(name, price) {
+            // 1. Add to data
+            cart.push({ name: name, price: price });
+            
+            // 2. Update Header Count
+            document.getElementById('cart-count').innerText = cart.length;
+
+            // 3. Navigate to Invoice Page (Requirement)
+            showInvoicePage();
+        }
+
+        function showMenuPage() {
+            document.getElementById('page-menu').classList.add('active');
+            document.getElementById('page-invoice').classList.remove('active');
+        }
+
+        function showInvoicePage() {
+            // Switch Screens
+            document.getElementById('page-menu').classList.remove('active');
+            document.getElementById('page-invoice').classList.add('active');
+
+            // Render Invoice
+            const list = document.getElementById('invoice-list');
+            const totalEl = document.getElementById('grand-total');
+            const dateEl = document.getElementById('date-display');
+            
+            dateEl.innerText = "Date: " + new Date().toLocaleString();
+            list.innerHTML = "";
+            
+            let total = 0;
+
+            if(cart.length === 0) {
+                list.innerHTML = "<p style='text-align:center'>No items selected.</p>";
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    list.innerHTML += `
+                        <div class="bill-row">
+                            <span>${index+1}. ${item.name}</span>
+                            <span>₹${item.price}</span>
+                        </div>
+                    `;
+                });
+            }
+
+            totalEl.innerText = "₹" + total;
+        }
+    </script>
+
+</body>
+</html>
